@@ -15,11 +15,10 @@ import {
 } from 'lucide-react'
 
 type Props = {
-    params: {
+    params: Promise<{
         slug: string
-    }
+    }>
 }
-
 // MOCK DATA
 const getCaseStudyData = (
     slug: string
@@ -71,10 +70,10 @@ const getCaseStudyData = (
     }
 }
 
-export default function CaseStudyDetailPage({
+export default async function CaseStudyDetailPage({
     params,
 }: Props) {
-    const slug = params.slug
+    const { slug } = await params
 
     const data = getCaseStudyData(slug)
 
